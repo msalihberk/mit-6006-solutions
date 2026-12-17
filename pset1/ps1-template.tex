@@ -1,0 +1,136 @@
+%
+% 6.006 problem set 1 solutions template
+%
+\documentclass[12pt,twoside]{article}
+
+\input{macros-sp20}
+\newcommand{\theproblemsetnum}{1}
+
+\title{6.006 Problem Set 1}
+
+\begin{document}
+
+\handout{Problem Set \theproblemsetnum}% \setlength{\parindent}{0pt}
+\medskip\hrulefill\medskip
+
+{\bf Name:} Mustafa Salih Berk
+
+\medskip
+
+\medskip\hrulefill
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% See below for common and useful latex constructs. %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Some useful commands:
+%$f(x) = \Theta(x)$
+%$T(x, y) \leq \log(x) + 2^y + \binom{2n}{n}$
+% {\tt code\_function}
+
+
+% You can create unnumbered lists as follows:
+%\begin{itemize}
+%    \item First item in a list
+%        \begin{itemize}
+%            \item First item in a list
+%                \begin{itemize}
+%                    \item First item in a list
+%                    \item Second item in a list
+%                \end{itemize}
+%            \item Second item in a list
+%        \end{itemize}
+%    \item Second item in a list
+%\end{itemize}
+
+% You can create numbered lists as follows:
+%\begin{enumerate}
+%    \item First item in a list
+%    \item Second item in a list
+%    \item Third item in a list
+%\end{enumerate}
+
+% You can write aligned equations as follows:
+%\begin{align}
+%    \begin{split}
+%        (x+y)^3 &= (x+y)^2(x+y) \\
+%                &= (x^2+2xy+y^2)(x+y) \\
+%                &= (x^3+2x^2y+xy^2) + (x^2y+2xy^2+y^3) \\
+%                &= x^3+3x^2y+3xy^2+y^3
+%    \end{split}
+%\end{align}
+
+% You can create grids/matrices as follows:
+%\begin{align}
+%    A =
+%    \begin{bmatrix}
+%        A_{11} & A_{21} \\
+%        A_{21} & A_{22}
+%    \end{bmatrix}
+%\end{align}
+
+% You can include images and PDFs as follows:
+% \includegraphics[width=0.5\textwidth]{img.jpg}
+
+\begin{problems}
+
+\problem  % Problem 1
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{a)} &                                    \textbf{b)} &           \textbf{c)} &               \textbf{d)} \\ \hline
+$f_1 = \log(n^n) = \log(n) \cdot n$ &         $f_1 = 2^n$ &           $f_1 = n^n$ &               $f_1 = n^{n+4} + n!$ \\ \hline
+$f_2 = (\log n)^n$ &                          $f_2 = 6006^n$ &        $f_2 = \binom{n}{n-6} = O(n^6)$ &    $f_2 = n ^ {7\sqrt{n}}$ \\ \hline
+$f_3 = \log(n^{6006}) = \log(n) \cdot 6006$ & $f_3 = 2^{6006^n}$ &     $f_3 = (6n)! \approx \sqrt{2\pi(6n)} \left(\frac{6n}{e}\right)^{6n} $ &  $f_3 = 4^{3n \log n}$ \\ \hline
+$f_4 = (\log n)^{6006}$ &                     $f_4 = 6006^{2^n}$ &    $f_4 = \binom{n}{n/6} \le 2^n$ and $f_4 = \binom{n}{n/6} \ge 6^{n/6}$&    $f_4 = 7^{n^2}$ \\ \hline
+$f_5 = \log\log(6006n)$ &                     $f_5 = 6006^{n^2}$ &    $f_5 = n^6$ &               $f_5 = n^{12 + 1/n}$ \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{problemparts}
+
+\problempart $(f_5, f_3, f_4, f_1, f_2)$
+
+$f_5$ is the function that grows doubly logarithmically slowly, and $f_3$ grows more slowly than the remaining functions because it has a constant factor. $f_4$ grows more slowly than $f_1$ and $f_2$ because it grows logarithmically and has a constant exponent. $f_2$ grows faster than $f_1$ because it grows exponentially.
+\problempart $(f_1, f_2, f_5, f_4, f_3)$
+
+$f_1$ is the slowest-growing function because it is the smallest in terms of base and exponent. $f_2$ grows more slowly than $f_5$ because $f_5$'s exponent increases quadratically. $f_4$ grows faster than $f_5$ because its exponent increases exponentially compared to $f_5$. $f_3$ is the fastest-growing function because its exponent increases exponentially on the largest base.
+\problempart $(\{f_2, f_5\}, f_4, f_1, f_3)$
+
+$f_2$ and $f_5$ are the two slowest-growing functions, both growing polynomially ($O(n^6)$). $f_4$ grows at most at a rate of $O(2^n)$, placing it between polynomial and super-exponential growth. $f_1$ is super-exponential, so it grows much faster than $f_4$. Finally, $f_3$ is the fastest-growing function because, by Stirling's approximation, $(6n)!$ has an exponent of $6n$ and dominates $n^n$ as $n$ grows large.
+\problempart $(f_5, f_2, f_1, f_3, f_4)$
+
+$f_1 = n^{n+4} = \left(2^{\log n}\right)^{n+4} = 2^{(n+4)\log n}$
+
+$f_3 = \left(2^2\right)^{3n \log n} = 2^{6n \log n}$
+
+$f_5$ is the slowest-growing function, growing approximately with a constant exponent ($n^{12}$). Because $f_2$'s exponent grows as a square root, it grows slower than $f_1$, $f_3$, and $f_4$. $f_3$ grows faster than $f_1$ ($6n \log n > (n+4)\log n$). Finally, $f_4$ is the fastest-growing function because its exponent grows quadratically.
+
+\end{problemparts}
+
+\newpage
+\problem  % Problem 2
+
+\begin{problemparts}
+\problempart % Problem 2a
+\problempart % Problem 2b
+\end{problemparts}
+
+\newpage
+\problem  % Problem 3
+
+\newpage
+\problem  % Problem 4
+
+\begin{problemparts}
+\problempart % Problem 4a
+\problempart % Problem 4b
+\problempart % Problem 4c
+\problempart Submit your implementation to {\small\url{alg.mit.edu}}.
+\end{problemparts}
+
+\end{problems}
+
+\end{document}
