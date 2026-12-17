@@ -5,6 +5,7 @@ Personal solutions for the problem sets and quizzes of **MIT 6.006**.
 ## 📂 Structure
 
 - `pset0/` - Problem Set 0 solutions
+- `pset1/` - Problem Set 1 solutions
 
 ## Attribution and License
 
