@@ -115,7 +115,12 @@ $f_5$ is the slowest-growing function, growing approximately with a constant exp
 
 \begin{problemparts}
 \problempart % Problem 2a
+
+$k/2$ times, firstly the last element (at index $i+k-1$) and then the first element (at index $i$) are deleted, and the returned values are assigned to variables. The value of the last element saved in a variable is assigned to the first element, and the value of the first element saved in a variable is assigned to the last element. The starting index is incremented by one, and $k$ is decremented by two. In other words, 2 insert and 2 delete operations (since each takes $\log n$ and the loop runs $k/2$ times) take place in $2k \log n$ time.
 \problempart % Problem 2b
+
+If $j < i$, $k$ times the element at index $i + iteration$ is deleted and the value is saved to a variable, and this value is added with insert\_at to the address at index $j + iteration$. If $j \ge i + k$, $k$ times the element at index $i$ is deleted and the value is saved to a variable, and this value is added with insert\_at to the address at $j - 1$. In total, it has a $2k \log n$ time complexity.
+
 \end{problemparts}
 
 \newpage
