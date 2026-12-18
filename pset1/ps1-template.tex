@@ -126,6 +126,26 @@ If $j < i$, $k$ times the element at index $i + iteration$ is deleted and the va
 \newpage
 \problem  % Problem 3
 
+The data structure mainly uses an array holding pages, an index array holding the addresses of the section from index 0 up to bookmark A, a circular \texttt{array\_1} holding the addresses of the pages between bookmarks A and B, a circular \texttt{array\_2} holding the addresses of the section from bookmark B to the last index, and variables holding the addresses/positions of bookmarks A and B.
+
+During the build phase, the array of pages is created, an index array for indices before A and 2 circular arrays of size n (number of pages) are created. Two variables for the current sizes of the circular arrays and \texttt{offset}, \texttt{offset2} variables for initial shifts are created. (worst-case $O(n)$)
+
+For place mark; bookmark addresses/positions are saved into variables. When a bookmark is placed, the array is scanned from the beginning up to bookmark A, and these addresses are added to the index array. The addresses of the pages between the bookmarks are added to circular \texttt{array\_1} and circular \texttt{array\_1}'s size is updated. The addresses from bookmark B to the last index are added to circular \texttt{array\_2} and circular \texttt{array\_2}'s size is updated. (worst-case $O(n)$)
+
+For read page; if the requested index $i$ is less than bookmark A's index, the page is retrieved from the address at index $i$ in the index array. If it is greater than B's index, the local index after B is found and the page is retrieved from the address at index $((\mathrm{local\_index} + \mathrm{offset2}) \bmod \mathrm{circular\_array2\_size})$. If it is between bookmarks A and B, the page is retrieved from the address at logical index $(((i - \mathrm{A\_index} - 1) + \mathrm{offset}) \bmod \mathrm{circular\_array1\_size})$ in circular \texttt{array\_1}. (worst-case $O(1)$)
+
+When shift mark is performed; the bookmark's position is also updated:
+
+If bookmark A is moved to the left, the circular \texttt{array\_1} size variable is incremented by one and \texttt{offset} is decremented by one.
+
+If bookmark A is moved to the right, the circular \texttt{array\_1} size variable is decremented by one and \texttt{offset} is incremented by one.
+
+If bookmark B is moved to the left, the circular \texttt{array\_1} size variable is decremented by one and circular \texttt{array\_2} size is incremented by one (\texttt{offset2} is decremented by one).
+
+If bookmark B is moved to the right, the circular \texttt{array\_1} size variable is incremented by one and circular \texttt{array\_2} size is decremented by one (\texttt{offset2} is incremented by one). (worst-case $O(1)$)
+
+For the move page operation; the address in front of A or B is saved, size is decremented by one and \texttt{offset} is incremented by one in circular \texttt{array\_1}. Size is incremented by one, \texttt{offset2} is updated, and the address in front of other bookmark is added to circular \texttt{array\_2}. (amortized $O(1)$)
+
 \newpage
 \problem  % Problem 4
 
