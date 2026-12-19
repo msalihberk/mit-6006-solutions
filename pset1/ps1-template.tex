@@ -151,7 +151,46 @@ For the move page operation; the address in front of A or B is saved, size is de
 
 \begin{problemparts}
 \problempart % Problem 4a
+$insert first(x):$
+
+If L.head and L.tail are not NULL; L.head.prev is set to the address of x. X's next is set to L.head. X's prev is set to NULL. L.head is set to the address of X.
+
+If L.head and L.tail are NULL; L.head and L.tail are set to the address of X. X's next and prev are set to NULL.
+
+$insert last(x):$
+
+If L.head and L.tail are not NULL; L.tail.next is set to the address of x. X's prev is set to L.tail. X's next is set to NULL. L.tail is set to the address of X.
+
+If L.head and L.tail are NULL; L.head and L.tail are set to the address of X. X's next and prev are set to NULL.
+
+$delete first():$
+
+If L.head == NULL and L.tail == NULL; return.
+
+Else if L.head == L.tail; L.head and L.tail are set to NULL.
+
+Else; the address of L.head.next is stored in a temporary variable. L.head is set to the address stored in the temporary variable. L.head.prev is set to NULL.
+
+$delete last():$
+
+If L.head == NULL and L.tail == NULL; return.
+
+Else if L.head == L.tail; L.head and L.tail are set to NULL.
+
+Else; the address of L.tail.prev is stored in a temporary variable. L.tail is set to the address stored in the temporary variable. L.tail.next is set to NULL.
+
 \problempart % Problem 4b
+
+If x1.prev is not NULL and x2.next is not NULL; the next of node x1.prev of the old linked list is set to node x2.next. The prev of node x2.next is set to node x1.prev.
+
+If x1.prev is not NULL and x2.next is NULL; the next of node x1.prev of the old linked list is set to NULL. L.tail is set to node x1.prev.
+
+If x1.prev is NULL and x2.next is not NULL; the prev of node x2.next of the old linked list is set to NULL. L.head is set to node x2.next.
+
+If x1.prev is NULL and x2.next is NULL; L.head and L.tail are set to NULL.
+
+x1.prev and x2.next are set to NULL. A new linked list is created (L2), L2.head is set to x1 and L2.tail is set to x2.
+
 \problempart % Problem 4c
 \problempart Submit your implementation to {\small\url{alg.mit.edu}}.
 \end{problemparts}
