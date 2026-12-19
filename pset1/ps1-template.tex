@@ -165,7 +165,7 @@ If L.head and L.tail are NULL; L.head and L.tail are set to the address of X. X'
 
 $delete first():$
 
-If L.head == NULL and L.tail == NULL; return.
+If L.head == NULL or L.tail == NULL; return.
 
 Else if L.head == L.tail; L.head and L.tail are set to NULL.
 
@@ -192,6 +192,15 @@ If x1.prev is NULL and x2.next is NULL; L.head and L.tail are set to NULL.
 x1.prev and x2.next are set to NULL. A new linked list is created (L2), L2.head is set to x1 and L2.tail is set to x2.
 
 \problempart % Problem 4c
+
+If L2.head == NULL or L2.tail == NULL; return.
+
+If x == L1.tail; x.next is set to L2.head. L2.head.prev is set to x. L1.tail is set to L2.tail. L2.tail.next is set to NULL.
+
+Else; L2.tail.next is set to x.next. x.next.prev is set to L2.tail. x.next is set to L2.head. L2.head.prev is set to x.
+
+L2.tail and L2.head are set to NULL.
+
 \problempart Submit your implementation to {\small\url{alg.mit.edu}}.
 \end{problemparts}
 
